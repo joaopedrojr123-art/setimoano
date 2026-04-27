@@ -1,687 +1,505 @@
-
-
 <style>
+  /* =========================
+     Base e tema visual
+     ========================= */
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
   :root {
-    --blue-50: #E6F1FB; --blue-100: #B5D4F4; --blue-400: #378ADD; --blue-600: #185FA5; --blue-800: #0C447C; --blue-900: #042C53;
-    --amber-50: #FAEEDA; --amber-100: #FAC775; --amber-400: #BA7517; --amber-800: #633806;
-    --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-400: #1D9E75; --teal-800: #085041;
-    --coral-50: #FAECE7; --coral-400: #D85A30; --coral-800: #712B13;
-    --purple-50: #EEEDFE; --purple-400: #7F77DD; --purple-800: #3C3489;
-    --green-50: #EAF3DE; --green-400: #639922; --green-800: #27500A;
+    --bg-page: #f4f7fb;
+    --bg-card: #ffffff;
+    --bg-soft: #eef4ff;
+    --text-primary: #1e2a3b;
+    --text-secondary: #44546a;
+    --text-muted: #667790;
+    --line: #d9e1ec;
+
+    --blue: #2d6cdf;
+    --blue-soft: #dfeafe;
+    --teal: #158f8a;
+    --teal-soft: #dcf6f4;
+    --orange: #c46a00;
+    --orange-soft: #fff2df;
+    --red: #c53929;
+    --red-soft: #fde8e5;
+
+    --shadow-sm: 0 4px 14px rgba(30, 42, 59, 0.08);
+    --shadow-md: 0 8px 20px rgba(30, 42, 59, 0.10);
+    --radius-md: 12px;
+    --radius-lg: 16px;
   }
 
-  body { font-family: var(--font-sans, 'Segoe UI', sans-serif); }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
 
-  .wrapper { max-width: 680px; padding: 1rem 0; }
+  .wrapper {
+    width: min(100%, 980px);
+    margin: 1.25rem auto;
+    padding: 0 1rem 1.5rem;
+  }
 
   .header-bar {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px 20px;
-    background: var(--color-background-secondary);
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(120deg, #ffffff 0%, #f3f8ff 100%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
     margin-bottom: 1rem;
   }
-  .subject-pill {
-    font-size: 11px; font-weight: 500; padding: 3px 10px;
-    border-radius: 20px; white-space: nowrap;
-  }
-  .pill-cd { background: var(--blue-50); color: var(--blue-800); }
-  .pill-md { background: var(--teal-50); color: var(--teal-800); }
-  .header-info { flex: 1; }
-  .header-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
-  .header-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
 
+  .header-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a3560;
+  }
+
+  .header-sub {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .subject-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .pill-cd { background: var(--blue-soft); color: #1e4e9e; }
+  .pill-md { background: var(--teal-soft); color: #0e6460; }
+
+  /* =========================
+     Navegação por abas
+     ========================= */
   .nav-tabs {
-    display: flex; gap: 4px;
-    border-bottom: 0.5px solid var(--color-border-tertiary);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
     margin-bottom: 1rem;
   }
+
   .tab-btn {
-    padding: 8px 14px; font-size: 13px; font-weight: 500;
-    background: transparent; border: none; cursor: pointer;
-    color: var(--color-text-secondary);
-    border-bottom: 2px solid transparent; margin-bottom: -1px;
-    transition: color .15s, border-color .15s;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text-secondary);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.65rem 0.5rem;
+    cursor: pointer;
+    transition: 0.18s ease;
   }
-  .tab-btn:hover { color: var(--color-text-primary); }
-  .tab-btn.active { color: var(--blue-600); border-bottom-color: var(--blue-600); }
+
+  .tab-btn:hover {
+    transform: translateY(-1px);
+    border-color: #bfd0ea;
+  }
+
+  .tab-btn.active {
+    color: #fff;
+    background: var(--blue);
+    border-color: var(--blue);
+    box-shadow: var(--shadow-sm);
+  }
 
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
-  /* ---- Tab 1: Currículo ---- */
-  .skill-card {
-    padding: 14px 16px;
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
-    margin-bottom: 10px;
-    background: var(--color-background-primary);
+  /* =========================
+     Blocos utilitários
+     ========================= */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem;
+    margin-bottom: 0.9rem;
   }
-  .skill-header { display: flex; align-items: flex-start; gap: 10px; }
-  .skill-code {
-    font-size: 11px; font-weight: 500; padding: 4px 8px;
-    border-radius: 6px; white-space: nowrap; flex-shrink: 0;
-    letter-spacing: .4px;
-  }
-  .skill-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
-  .skill-axis { font-size: 11px; color: var(--color-text-secondary); margin-top: 6px; }
-  .skill-connection {
-    font-size: 12px; line-height: 1.5;
-    margin-top: 10px; padding-top: 10px;
-    border-top: 0.5px solid var(--color-border-tertiary);
-    color: var(--color-text-secondary);
-  }
-  .skill-connection strong { color: var(--color-text-primary); font-weight: 500; }
 
-  .eval-box {
-    padding: 12px 16px; border-radius: var(--border-radius-md);
-    background: var(--color-background-secondary);
-    border-left: 3px solid var(--color-border-info);
-    font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;
-    margin-top: 12px;
-  }
-  .eval-box strong { color: var(--color-text-primary); font-weight: 500; display: block; margin-bottom: 4px; }
-
-  /* ---- Tab 2: O que é e-mail ---- */
   .section-label {
-    font-size: 11px; font-weight: 500; letter-spacing: .6px;
-    color: var(--color-text-tertiary); text-transform: uppercase;
-    margin: 1rem 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
   }
-  .timeline { position: relative; padding-left: 24px; }
+
+  h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #1a3560;
+  }
+
+  p, li { font-size: 0.97rem; color: var(--text-secondary); }
+
+  .highlight-box {
+    background: var(--bg-soft);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 0.75rem 0.85rem;
+    margin-top: 0.8rem;
+  }
+
+  .example-box {
+    background: #f8fbff;
+    border: 1px dashed #bed2f1;
+    border-radius: 12px;
+    padding: 0.75rem;
+    margin-top: 0.65rem;
+  }
+
+  .example-title {
+    font-weight: 700;
+    color: #1e4e9e;
+    margin-bottom: 0.3rem;
+  }
+
+  /* Linha do tempo */
+  .timeline {
+    position: relative;
+    padding-left: 1.35rem;
+  }
+
   .timeline::before {
-    content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
-    width: 0.5px; background: var(--color-border-tertiary);
-  }
-  .tl-item { position: relative; margin-bottom: 14px; }
-  .tl-dot {
-    position: absolute; left: -24px; top: 4px;
-    width: 10px; height: 10px; border-radius: 50%;
-    border: 2px solid var(--color-background-primary);
-    background: var(--blue-400);
-  }
-  .tl-year { font-size: 11px; font-weight: 500; color: var(--blue-600); margin-bottom: 2px; }
-  .tl-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
-  .tl-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
-
-  .hook-box {
-    padding: 12px 16px; border-radius: var(--border-radius-md);
-    background: var(--amber-50); border: 0.5px solid var(--amber-100);
-    font-size: 13px; color: var(--amber-800); line-height: 1.5;
-    margin: 14px 0;
-  }
-  @media (prefers-color-scheme: dark) {
-    .hook-box { background: rgba(186,117,23,.15); border-color: rgba(250,199,117,.2); color: var(--color-text-primary); }
+    content: '';
+    position: absolute;
+    left: 0.3rem;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    width: 2px;
+    background: #c7d9f6;
   }
 
-  .analogy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
-  .analogy-card {
-    padding: 12px 14px; border-radius: var(--border-radius-md);
-    border: 0.5px solid var(--color-border-tertiary);
-    background: var(--color-background-primary);
+  .tl-item {
+    position: relative;
+    margin-bottom: 0.8rem;
+    padding-left: 0.3rem;
   }
-  .analogy-header { font-size: 12px; font-weight: 500; margin-bottom: 6px; color: var(--color-text-secondary); }
-  .analogy-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; color: var(--color-text-secondary); }
-  .analogy-row span:last-child { color: var(--color-text-primary); font-weight: 500; }
 
-  /* ---- Tab 3: Como funciona ---- */
-  .protocol-flow { margin: 12px 0; }
-  .flow-step {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 12px 14px;
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-md);
-    margin-bottom: 6px;
-    background: var(--color-background-primary);
-    cursor: pointer; transition: border-color .15s;
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -1.2rem;
+    top: 0.42rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid #fff;
   }
-  .flow-step:hover { border-color: var(--color-border-secondary); }
+
+  .tl-year { font-weight: 700; color: #244b94; }
+
+  /* Como funciona */
+  .steps {
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.6rem;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    padding: 0.7rem;
+  }
+
   .step-num {
-    width: 24px; height: 24px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 500; flex-shrink: 0;
-  }
-  .step-body { flex: 1; }
-  .step-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
-  .step-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; line-height: 1.4; }
-  .step-proto {
-    font-size: 11px; font-weight: 500; padding: 2px 7px;
-    border-radius: 4px; margin-top: 6px; display: inline-block;
-  }
-  .arrow-between { text-align: center; color: var(--color-text-tertiary); font-size: 16px; margin: 2px 0; }
-
-  .proto-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-  .proto-pill {
-    padding: 6px 12px; border-radius: 20px;
-    font-size: 12px; font-weight: 500;
-    border: 0.5px solid var(--color-border-tertiary);
-    background: var(--color-background-secondary);
-    cursor: pointer; transition: all .15s;
-  }
-  .proto-pill:hover { border-color: var(--color-border-secondary); }
-  .proto-detail {
-    padding: 12px 14px; border-radius: var(--border-radius-md);
-    background: var(--color-background-secondary);
-    font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;
-    min-height: 60px;
-  }
-  .proto-detail strong { color: var(--color-text-primary); font-weight: 500; }
-
-  /* ---- Tab 4: Segurança e boas práticas ---- */
-  .practice-list { list-style: none; }
-  .practice-item {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 12px 0;
-    border-bottom: 0.5px solid var(--color-border-tertiary);
-  }
-  .practice-item:last-child { border-bottom: none; }
-  .practice-icon {
-    width: 32px; height: 32px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px; flex-shrink: 0;
-  }
-  .practice-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
-  .practice-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.4; }
-  .practice-tip {
-    font-size: 12px; color: var(--green-400); margin-top: 4px; font-weight: 500;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: #1f4d9b;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
-  .email-structure { margin: 14px 0; }
+  .term-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .term-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    padding: 0.75rem;
+  }
+
+  .term-card strong {
+    color: #1b3f79;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  /* Segurança */
+  .risk-list {
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .risk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.7rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .risk-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+
+  .icon-red { background: var(--red-soft); }
+  .icon-teal { background: var(--teal-soft); }
+  .icon-orange { background: var(--orange-soft); }
+
   .email-mock {
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
-    overflow: hidden; background: var(--color-background-primary);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
   }
-  .email-mock-header {
-    padding: 10px 14px; background: var(--color-background-secondary);
-    border-bottom: 0.5px solid var(--color-border-tertiary);
-    font-size: 11px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: .3px;
-  }
-  .email-field {
-    display: flex; align-items: center; gap: 10px;
-    padding: 9px 14px; border-bottom: 0.5px solid var(--color-border-tertiary);
-    font-size: 13px;
-  }
-  .email-field-label { font-weight: 500; color: var(--color-text-secondary); min-width: 56px; }
-  .email-field-val { color: var(--color-text-primary); }
-  .email-field-tag {
-    margin-left: auto; font-size: 11px; padding: 2px 7px;
-    border-radius: 4px; font-weight: 500; flex-shrink: 0;
-  }
-  .email-body { padding: 14px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
 
-  /* ---- Tab 5: Roteiro da Aula ---- */
-  .lesson-block {
-    padding: 14px 16px;
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
-    margin-bottom: 10px;
-    background: var(--color-background-primary);
+  .email-mock-header {
+    background: #f2f7ff;
+    color: #365a95;
+    font-weight: 700;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--line);
   }
-  .lesson-block-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .lesson-block-badge {
-    font-size: 11px; font-weight: 500; padding: 3px 10px;
-    border-radius: 20px; flex-shrink: 0;
+
+  .email-field {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid #e8eef6;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.92rem;
   }
-  .lesson-block-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
-  .lesson-steps { list-style: none; }
-  .lesson-step {
-    display: flex; gap: 10px; padding: 6px 0;
-    border-bottom: 0.5px solid var(--color-border-tertiary); align-items: flex-start;
+
+  .email-field-label {
+    min-width: 60px;
+    color: var(--text-muted);
+    font-weight: 700;
   }
-  .lesson-step:last-child { border-bottom: none; }
-  .ls-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    margin-top: 6px; flex-shrink: 0;
+
+  .email-body { padding: 0.8rem; }
+
+  /* Responsividade */
+  @media (max-width: 820px) {
+    .wrapper { width: 100%; }
+    .term-grid { grid-template-columns: 1fr; }
   }
-  .ls-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.4; }
-  .ls-text strong { color: var(--color-text-primary); font-weight: 500; }
-  .duration-chip {
-    font-size: 11px; color: var(--color-text-tertiary);
-    margin-left: auto; flex-shrink: 0; align-self: center;
+
+  @media (max-width: 560px) {
+    .nav-tabs { grid-template-columns: 1fr; }
+    .header-title { font-size: 1.1rem; }
+    p, li { font-size: 0.94rem; }
+    .card { padding: 0.85rem; }
   }
 </style>
 
 <div class="wrapper">
-  <div class="header-bar">
-    <div class="header-info">
+  <header class="header-bar">
+    <div style="flex:1">
       <div class="header-title">Letramento Digital — 7º Ano</div>
-      <div class="header-sub">E-mail: criação e uso funcional · Aulas 1 e 2</div>
+      <div class="header-sub">E-mail: conceito, funcionamento e segurança na prática</div>
     </div>
     <span class="subject-pill pill-cd">Cultura Digital</span>
     <span class="subject-pill pill-md">Mundo Digital</span>
-  </div>
+  </header>
 
-  <nav class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('curriculo',this)">Currículo</button>
-    <button class="tab-btn" onclick="switchTab('oque',this)">O que é</button>
-    <button class="tab-btn" onclick="switchTab('funciona',this)">Como funciona</button>
-    <button class="tab-btn" onclick="switchTab('seguranca',this)">Segurança</button>
-    <button class="tab-btn" onclick="switchTab('roteiro',this)">Roteiro</button>
+  <nav class="nav-tabs" aria-label="Abas de conteúdo">
+    <button class="tab-btn active" onclick="switchTab('oque', this)">O que é</button>
+    <button class="tab-btn" onclick="switchTab('funciona', this)">Como funciona</button>
+    <button class="tab-btn" onclick="switchTab('seguranca', this)">Segurança</button>
   </nav>
 
-  <!-- TAB 1: CURRÍCULO -->
-  <div id="tab-curriculo" class="tab-panel active">
-    <div class="section-label">Habilidades relacionadas</div>
-
-    <div class="skill-card">
-      <div class="skill-header">
-        <span class="skill-code" style="background:var(--teal-50);color:var(--teal-800)">EF07CO06</span>
-        <div>
-          <div class="skill-text">Compreender o papel de protocolos para a transmissão de dados.</div>
-          <div class="skill-axis">Eixo: Mundo Digital</div>
-        </div>
+  <!-- TAB: O QUE É -->
+  <section id="tab-oque" class="tab-panel active">
+    <div class="card">
+      <div class="section-label">Definição para o 7º ano</div>
+      <h3>O que é e-mail?</h3>
+      <p>
+        E-mail (correio eletrônico) é uma forma de enviar mensagens pela internet. Ele é ótimo para situações escolares e formais,
+        como entregar trabalho, conversar com a coordenação ou pedir informações para um professor.
+      </p>
+      <div class="highlight-box">
+        <strong>Comunicação assíncrona:</strong> você envia agora, a outra pessoa pode responder depois. Não precisa estar online ao mesmo tempo.
+        Isso é diferente de uma conversa ao vivo (síncrona), como chamada de vídeo.
       </div>
-      <div class="skill-connection">
-        <strong>Conexão direta com o e-mail.</strong> O próprio currículo usa o envio de e-mail como exemplo de protocolo. Quando um aluno clica em "Enviar", o sistema usa o protocolo SMTP — um conjunto de regras que faz computadores do mundo inteiro se entenderem.
+      <div class="example-box">
+        <div class="example-title">Comparando com WhatsApp e redes sociais</div>
+        <ul style="padding-left:1rem; margin-top:0.35rem;">
+          <li><strong>WhatsApp:</strong> conversa rápida, respostas quase imediatas, linguagem mais informal.</li>
+          <li><strong>Redes sociais:</strong> foco em postagens públicas, comentários e curtidas.</li>
+          <li><strong>E-mail:</strong> mensagem mais organizada, assunto definido, possibilidade de anexar trabalho e registro mais fácil.</li>
+        </ul>
       </div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-header">
-        <span class="skill-code" style="background:var(--blue-50);color:var(--blue-800)">EF07CO11</span>
-        <div>
-          <div class="skill-text">Criar, documentar e publicar, de forma individual ou colaborativa, produtos usando recursos de tecnologia.</div>
-          <div class="skill-axis">Eixo: Cultura Digital</div>
-        </div>
-      </div>
-      <div class="skill-connection">
-        <strong>O e-mail é o canal de entrega do trabalho.</strong> O aluno cria o texto do mito, digitaliza, e usa o e-mail para publicar e compartilhar a produção autoral — fechando o ciclo criação → publicação.
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-header">
-        <span class="skill-code" style="background:var(--coral-50);color:var(--coral-800)">EF07CO07</span>
-        <div>
-          <div class="skill-text">Identificar problemas de segurança cibernética e experimentar formas de proteção.</div>
-          <div class="skill-axis">Eixo: Mundo Digital</div>
-        </div>
-      </div>
-      <div class="skill-connection">
-        <strong>Ponto de entrada natural.</strong> Ao criar uma conta com senha forte e aprender sobre anexos maliciosos, os alunos praticam segurança digital no contexto real do e-mail.
+      <div class="example-box">
+        <div class="example-title">Exemplos do dia a dia</div>
+        <ul style="padding-left:1rem; margin-top:0.35rem;">
+          <li>Enviar um PDF do trabalho de História para o professor.</li>
+          <li>Receber comunicado de campeonato, passeio ou reunião de responsáveis.</li>
+          <li>Criar conta em plataformas de estudo que pedem confirmação por e-mail.</li>
+        </ul>
       </div>
     </div>
 
-    <div class="eval-box">
-      <strong>Critério de avaliação do plano de aula</strong>
-      "Utilizar recursos tecnológicos (Word, e-mail, Canva) para produção e exposição de trabalhos autorais" — essa aula cobre diretamente o segundo item dessa lista.
-    </div>
-  </div>
-
-  <!-- TAB 2: O QUE É -->
-  <div id="tab-oque" class="tab-panel">
-    <div class="section-label">Definição simples</div>
-    <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:14px">
-      E-mail (abreviação de <em>electronic mail</em>, correio eletrônico) é uma forma de comunicação digital <strong style="color:var(--color-text-primary);font-weight:500">assíncrona</strong> — quem envia e quem recebe não precisam estar online ao mesmo tempo. Diferente do WhatsApp, não há expectativa de resposta imediata.
-    </p>
-
-    <div class="analogy-grid">
-      <div class="analogy-card">
-        <div class="analogy-header">Carta física</div>
-        <div class="analogy-row"><span>Remetente</span><span>De:</span></div>
-        <div class="analogy-row"><span>Destinatário</span><span>Para:</span></div>
-        <div class="analogy-row"><span>Assunto no envelope</span><span>Assunto</span></div>
-        <div class="analogy-row"><span>Texto da carta</span><span>Corpo</span></div>
-        <div class="analogy-row"><span>Documento junto</span><span>Anexo</span></div>
-      </div>
-      <div class="analogy-card">
-        <div class="analogy-header">E-mail digital</div>
-        <div class="analogy-row"><span>De:</span><span>seu@gmail.com</span></div>
-        <div class="analogy-row"><span>Para:</span><span>prof@escola.com</span></div>
-        <div class="analogy-row"><span>Assunto:</span><span>Mito – 7º ano</span></div>
-        <div class="analogy-row"><span>Corpo:</span><span>Olá professor...</span></div>
-        <div class="analogy-row"><span>Anexo:</span><span>mito.docx</span></div>
-      </div>
-    </div>
-
-    <div class="section-label" style="margin-top:1rem">Uma breve história</div>
-
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-year">1971</div>
-        <div class="tl-text">Ray Tomlinson envia a primeira mensagem eletrônica entre dois computadores.</div>
-        <div class="tl-sub">Ele também escolhe o símbolo @ para separar usuário do servidor — símbolo que você usa até hoje para marcar pessoas no Instagram.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-year">Anos 80–90</div>
-        <div class="tl-text">O e-mail se torna ferramenta corporativa padrão.</div>
-        <div class="tl-sub">Empresas substituem o fax e o memorando impresso.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-year">1996</div>
-        <div class="tl-text">Hotmail lança o primeiro webmail gratuito para o público geral.</div>
-        <div class="tl-sub">Qualquer pessoa com acesso à internet poderia ter um e-mail.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--blue-600)"></div>
-        <div class="tl-year">2004</div>
-        <div class="tl-text">Google lança o Gmail com 1 GB de armazenamento — algo inédito na época.</div>
-        <div class="tl-sub">Hoje é o provedor mais usado no mundo, com mais de 1,8 bilhão de contas.</div>
-      </div>
-    </div>
-
-    <div class="hook-box">
-      Gancho para a turma: "O @ que vocês usam para marcar amigos no Instagram foi inventado em 1971 para uma tecnologia completamente diferente — o e-mail."
-    </div>
-  </div>
-
-  <!-- TAB 3: COMO FUNCIONA -->
-  <div id="tab-funciona" class="tab-panel">
-    <div class="section-label">O caminho de um e-mail</div>
-    <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:12px">
-      Quando você aperta "Enviar", a mensagem não vai direto para a caixa do destinatário. Ela percorre um caminho:
-    </p>
-
-    <div class="protocol-flow">
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--blue-50);color:var(--blue-800)">1</div>
-        <div class="step-body">
-          <div class="step-title">Seu dispositivo</div>
-          <div class="step-desc">Você digita, anexa o arquivo e clica em Enviar. O cliente de e-mail (Gmail, Outlook) prepara a mensagem.</div>
+    <div class="card">
+      <div class="section-label">Linha do tempo</div>
+      <h3>Breve história do e-mail</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1971</div>
+          <p>Primeira mensagem entre computadores e adoção do símbolo <strong>@</strong> para separar usuário e servidor.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1996</div>
+          <p>Popularização do webmail gratuito, permitindo criar conta sem empresa ou universidade.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2004 até hoje</div>
+          <p>Serviços como Gmail e Outlook tornam o e-mail parte da rotina escolar, profissional e de cadastros online.</p>
         </div>
       </div>
-      <div class="arrow-between">↓</div>
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--teal-50);color:var(--teal-800)">2</div>
-        <div class="step-body">
-          <div class="step-title">Servidor do Gmail (Google)</div>
-          <div class="step-desc">Seu provedor recebe a mensagem e verifica: o endereço de destino existe? A mensagem parece spam?</div>
-          <span class="step-proto" style="background:var(--teal-50);color:var(--teal-800)">protocolo SMTP</span>
+    </div>
+  </section>
+
+  <!-- TAB: COMO FUNCIONA -->
+  <section id="tab-funciona" class="tab-panel">
+    <div class="card">
+      <div class="section-label">Conceitos básicos</div>
+      <h3>Partes importantes de um e-mail</h3>
+      <div class="term-grid">
+        <div class="term-card">
+          <strong>Remetente</strong>
+          Quem envia a mensagem (ex.: aluno@escola.com).
         </div>
-      </div>
-      <div class="arrow-between">↓</div>
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--blue-50);color:var(--blue-800)">3</div>
-        <div class="step-body">
-          <div class="step-title">Internet</div>
-          <div class="step-desc">A mensagem viaja como pacotes de dados pela rede, podendo passar por vários países em milissegundos.</div>
+        <div class="term-card">
+          <strong>Destinatário</strong>
+          Quem recebe a mensagem (ex.: professora@escola.com).
         </div>
-      </div>
-      <div class="arrow-between">↓</div>
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--teal-50);color:var(--teal-800)">4</div>
-        <div class="step-body">
-          <div class="step-title">Servidor do destinatário</div>
-          <div class="step-desc">O servidor do professor (escola, Gmail, Outlook) recebe e guarda a mensagem até ele abrir.</div>
-          <span class="step-proto" style="background:var(--purple-50);color:var(--purple-800)">protocolo IMAP / POP3</span>
+        <div class="term-card">
+          <strong>Função do @</strong>
+          Separa o nome do usuário do serviço onde a conta está hospedada.
         </div>
-      </div>
-      <div class="arrow-between">↓</div>
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--green-50);color:var(--green-800)">5</div>
-        <div class="step-body">
-          <div class="step-title">Caixa de entrada do professor</div>
-          <div class="step-desc">Quando o professor abre o e-mail, o cliente de e-mail dele busca a mensagem no servidor.</div>
+        <div class="term-card">
+          <strong>Servidor de e-mail</strong>
+          É como uma “agência digital” que guarda e encaminha as mensagens.
+        </div>
+        <div class="term-card" style="grid-column: 1 / -1;">
+          <strong>Anexos</strong>
+          Arquivos enviados junto da mensagem: PDF, foto, documento, apresentação etc.
         </div>
       </div>
     </div>
 
-    <div class="section-label" style="margin-top:1rem">Protocolos — clique para saber mais</div>
-    <div class="proto-pills">
-      <button class="proto-pill" onclick="showProto('smtp',this)">SMTP</button>
-      <button class="proto-pill" onclick="showProto('imap',this)">IMAP</button>
-      <button class="proto-pill" onclick="showProto('http',this)">HTTPS</button>
-      <button class="proto-pill" onclick="showProto('dns',this)">DNS</button>
+    <div class="card">
+      <div class="section-label">Passo a passo</div>
+      <h3>Como enviar um e-mail</h3>
+      <ol class="steps">
+        <li class="step-item"><span class="step-num">1</span><div>Abra o e-mail (Gmail ou Outlook) e clique em <strong>Escrever</strong>.</div></li>
+        <li class="step-item"><span class="step-num">2</span><div>No campo <strong>Para</strong>, digite o endereço de quem vai receber.</div></li>
+        <li class="step-item"><span class="step-num">3</span><div>Escreva um <strong>Assunto</strong> claro (ex.: Trabalho de Ciências – 7º B).</div></li>
+        <li class="step-item"><span class="step-num">4</span><div>Digite a mensagem com saudação, informação principal e despedida.</div></li>
+        <li class="step-item"><span class="step-num">5</span><div>Clique no ícone de clipe para <strong>anexar</strong> arquivo, se necessário.</div></li>
+        <li class="step-item"><span class="step-num">6</span><div>Revise e clique em <strong>Enviar</strong>. Depois confira em <strong>Enviados</strong>.</div></li>
+      </ol>
+      <div class="highlight-box" style="margin-top:0.9rem;">
+        Quando você clica em enviar, o servidor do seu e-mail recebe a mensagem e encaminha para o servidor do destinatário.
+        Esse processo acontece em segundos.
+      </div>
     </div>
-    <div class="proto-detail" id="proto-detail">
-      Clique em um protocolo para ver o que ele faz.
-    </div>
+  </section>
 
-    <div class="hook-box" style="margin-top:14px">
-      Analogia para a turma: "Mandar um e-mail é como enviar uma carta pelos Correios — ela passa por uma agência, vai para um centro de distribuição, chega em outra agência e só então chega na caixa do destinatário. A diferença é que o e-mail faz isso em segundos."
-    </div>
-  </div>
-
-  <!-- TAB 4: SEGURANÇA -->
-  <div id="tab-seguranca" class="tab-panel">
-    <div class="section-label">Estrutura de um e-mail profissional</div>
-
-    <div class="email-structure">
+  <!-- TAB: SEGURANÇA -->
+  <section id="tab-seguranca" class="tab-panel">
+    <div class="card">
+      <div class="section-label">Exemplo visual</div>
+      <h3>Modelo de e-mail escolar</h3>
       <div class="email-mock">
         <div class="email-mock-header">Novo e-mail</div>
-        <div class="email-field">
-          <span class="email-field-label">Para:</span>
-          <span class="email-field-val">professor.fernando@escola.com</span>
-          <span class="email-field-tag" style="background:var(--teal-50);color:var(--teal-800)">destinatário</span>
-        </div>
-        <div class="email-field">
-          <span class="email-field-label">Assunto:</span>
-          <span class="email-field-val">Mito – Ana e João – 7º ano</span>
-          <span class="email-field-tag" style="background:var(--blue-50);color:var(--blue-800)">identifica o e-mail</span>
-        </div>
-        <div class="email-field">
-          <span class="email-field-label">Anexo:</span>
-          <span class="email-field-val">mito_ana_joao.docx</span>
-          <span class="email-field-tag" style="background:var(--purple-50);color:var(--purple-800)">arquivo</span>
-        </div>
+        <div class="email-field"><span class="email-field-label">De:</span><span>ana.souza@escola.com</span></div>
+        <div class="email-field"><span class="email-field-label">Para:</span><span>prof.matematica@escola.com</span></div>
+        <div class="email-field"><span class="email-field-label">Assunto:</span><span>Atividade de frações – Ana Souza – 7º A</span></div>
+        <div class="email-field"><span class="email-field-label">Anexo:</span><span>atividade_fracoes_ana.pdf</span></div>
         <div class="email-body">
-          <p><strong>Olá, professor Fernando.</strong></p>
-          <p style="margin-top:8px">Segue em anexo o trabalho do mito produzido pela Ana Souza e pelo João Lima, da turma 7º A.</p>
-          <p style="margin-top:8px">Qualquer dúvida, estamos à disposição.</p>
-          <p style="margin-top:8px">Atenciosamente,<br><strong>Ana e João — 7º A</strong></p>
+          <p><strong>Olá, professora!</strong></p>
+          <p>Estou enviando a atividade de frações em anexo. Obrigada pela atenção.</p>
+          <p>Atenciosamente,<br><strong>Ana Souza – 7º A</strong></p>
         </div>
       </div>
     </div>
 
-    <div class="section-label" style="margin-top:1rem">Boas práticas e segurança</div>
-    <ul class="practice-list">
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--blue-50)">🔑</div>
-        <div>
-          <div class="practice-title">Senha forte</div>
-          <div class="practice-desc">Misture letras maiúsculas, minúsculas, números e símbolos. Não use datas de aniversário ou nomes.</div>
-          <div class="practice-tip">Ex: Sol@7Flores! → difícil de adivinhar, fácil de lembrar</div>
-        </div>
-      </div>
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--teal-50)">👤</div>
-        <div>
-          <div class="practice-title">Endereço profissional</div>
-          <div class="practice-desc">Para a conta que vão criar, orientar usar nome + sobrenome, não apelidos.</div>
-          <div class="practice-tip">ana.souza@gmail.com em vez de gatinholindo2010@gmail.com</div>
-        </div>
-      </div>
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--amber-50)">📎</div>
-        <div>
-          <div class="practice-title">Cuidado com anexos de desconhecidos</div>
-          <div class="practice-desc">Malware (vírus, ransomware) entra muitas vezes por anexos de e-mail. Nunca abrir arquivos de remetentes desconhecidos.</div>
-          <div class="practice-tip">Conexão com EF07CO07 — segurança cibernética</div>
-        </div>
-      </div>
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--coral-50)">✉️</div>
-        <div>
-          <div class="practice-title">Assunto sempre preenchido</div>
-          <div class="practice-desc">O professor receberá dezenas de e-mails. Um assunto claro facilita a organização de todos.</div>
-          <div class="practice-tip">Formato: "Mito – [Nomes] – 7º ano"</div>
-        </div>
-      </div>
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--purple-50)">📝</div>
-        <div>
-          <div class="practice-title">E-mail tem estrutura formal</div>
-          <div class="practice-desc">Diferente do WhatsApp, o e-mail tem saudação, corpo e despedida. Isso conecta com Língua Portuguesa.</div>
-          <div class="practice-tip">Saudação → texto → "Atenciosamente, [nome]"</div>
-        </div>
-      </div>
-    </ul>
-  </div>
-
-  <!-- TAB 5: ROTEIRO -->
-  <div id="tab-roteiro" class="tab-panel">
-    <div class="section-label">Aula 1 — Teoria (aprox. 50 min)</div>
-
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--blue-50);color:var(--blue-800)">1. Abertura</span>
-        <span class="lesson-block-title">Contextualização</span>
-        <span class="duration-chip">~10 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--blue-400)"></div>
-          <div class="ls-text">Perguntar: <strong>quantos já têm e-mail?</strong> Para quê usam?</div>
+    <div class="card">
+      <div class="section-label">Boas práticas</div>
+      <h3>Como se proteger de golpes</h3>
+      <ul class="risk-list">
+        <li class="risk-item">
+          <span class="risk-icon icon-red">🎣</span>
+          <div><strong>Phishing</strong>: é quando alguém finge ser empresa, jogo ou escola para roubar senha. Mensagens com “urgente” e ameaças são suspeitas.</div>
         </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--blue-400)"></div>
-          <div class="ls-text">Revelar: <strong>"o @ do Instagram tem 50 anos de história"</strong> — gancho da origem do e-mail.</div>
+        <li class="risk-item">
+          <span class="risk-icon icon-orange">🔗</span>
+          <div><strong>Não clique em links estranhos</strong>: se o texto promete prêmio fácil, skin grátis, pix inesperado ou pede confirmação imediata, desconfie.</div>
+        </li>
+        <li class="risk-item">
+          <span class="risk-icon icon-red">🔒</span>
+          <div><strong>Nunca compartilhe sua senha</strong>: nem com colegas, nem por mensagem. Senha é pessoal, como chave da sua casa.</div>
+        </li>
+        <li class="risk-item">
+          <span class="risk-icon icon-teal">🕵️</span>
+          <div><strong>Como reconhecer e-mail falso</strong>: erros de português, endereço estranho (ex.: suporte-escola123@xyz.ru), pedido de dados pessoais e anexos inesperados.</div>
         </li>
       </ul>
-    </div>
 
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--teal-50);color:var(--teal-800)">2. Conceito</span>
-        <span class="lesson-block-title">O que é e como surgiu</span>
-        <span class="duration-chip">~15 min</span>
+      <div class="example-box">
+        <div class="example-title">Situações reais para os alunos</div>
+        <ul style="padding-left:1rem; margin-top:0.35rem;">
+          <li>“Parabéns! Você ganhou moedas no jogo. Clique aqui para receber.” → pode ser golpe.</li>
+          <li>“Sua conta será bloqueada em 5 minutos, informe senha agora.” → escola/plataforma séria não pede senha por e-mail.</li>
+          <li>Recebeu e-mail “da coordenação”, mas sem nome da escola e com link estranho? Confirme com professor antes de clicar.</li>
+        </ul>
       </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text"><strong>Definição:</strong> comunicação assíncrona, diferente do WhatsApp.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text"><strong>Analogia carta × e-mail:</strong> remetente, destinatário, assunto, corpo, anexo.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text"><strong>Linha do tempo:</strong> 1971 (Ray Tomlinson + @), Hotmail 1996, Gmail 2004.</div>
-        </li>
-      </ul>
     </div>
-
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--purple-50);color:var(--purple-800)">3. Protocolo</span>
-        <span class="lesson-block-title">Como a comunicação acontece</span>
-        <span class="duration-chip">~15 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--purple-400)"></div>
-          <div class="ls-text"><strong>Analogia dos Correios:</strong> o e-mail percorre agências (servidores) antes de chegar.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--purple-400)"></div>
-          <div class="ls-text"><strong>Protocolos:</strong> SMTP (envio) e IMAP (recebimento) — regras que fazem computadores do mundo se entenderem.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--purple-400)"></div>
-          <div class="ls-text">Conexão com <strong>EF07CO06</strong>: protocolo = conjunto de regras para transmissão de dados.</div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--coral-50);color:var(--coral-800)">4. Segurança</span>
-        <span class="lesson-block-title">Boas práticas antes da prática</span>
-        <span class="duration-chip">~10 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--coral-400)"></div>
-          <div class="ls-text"><strong>Senha forte:</strong> demonstrar no projetor como montar uma boa senha.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--coral-400)"></div>
-          <div class="ls-text"><strong>Endereço profissional:</strong> nome + sobrenome como padrão para esta conta.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--coral-400)"></div>
-          <div class="ls-text"><strong>Estrutura formal:</strong> mostrar exemplo projetado de e-mail bem formatado.</div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="section-label">Aula 2 — Prática guiada (aprox. 50 min)</div>
-
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--green-50);color:var(--green-800)">5. Criação</span>
-        <span class="lesson-block-title">Criar conta Gmail passo a passo</span>
-        <span class="duration-chip">~20 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--green-400)"></div>
-          <div class="ls-text">Abrir <strong>gmail.com</strong> → Criar conta → preencher formulário (nome real, senha forte).</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--green-400)"></div>
-          <div class="ls-text">Explorar interface: <strong>caixa de entrada, Enviados, Rascunhos, Spam</strong>.</div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--amber-50);color:var(--amber-800)">6. Entrega</span>
-        <span class="lesson-block-title">Enviar o trabalho do mito</span>
-        <span class="duration-chip">~20 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--amber-400)"></div>
-          <div class="ls-text">Redigir e-mail: <strong>Para:</strong> e-mail do professor, <strong>Assunto:</strong> "Mito – [Nomes] – 7º ano".</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--amber-400)"></div>
-          <div class="ls-text">Anexar o arquivo <strong>.docx ou .pdf</strong> do mito digitalizado.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--amber-400)"></div>
-          <div class="ls-text">Enviar e confirmar que aparece em <strong>Enviados</strong>.</div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--teal-50);color:var(--teal-800)">7. Fechamento</span>
-        <span class="lesson-block-title">Reflexão final</span>
-        <span class="duration-chip">~10 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text">Retomar: <strong>"qual protocolo usamos agora?"</strong> → SMTP, IMAP.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text">Antecipar: <strong>próxima aula</strong> usarão esse mesmo e-mail para acessar o Canva e criar os slides.</div>
-        </li>
-      </ul>
-    </div>
-  </div>
+  </section>
 </div>
 
 <script>
-const protos = {
-  smtp: '<strong>SMTP — Simple Mail Transfer Protocol</strong><br>O "carteiro" do e-mail. Ele leva a mensagem do seu servidor para o servidor do destinatário. É usado sempre que você clica em Enviar.',
-  imap: '<strong>IMAP — Internet Message Access Protocol</strong><br>Protocolo de recebimento. Permite que você leia o e-mail em vários dispositivos (celular e computador), pois as mensagens ficam no servidor e são sincronizadas.',
-  http: '<strong>HTTPS — HyperText Transfer Protocol Secure</strong><br>Protocolo que protege a comunicação com sites. O "S" significa criptografia — ninguém no meio do caminho consegue ler o que você envia ao Gmail.',
-  dns: '<strong>DNS — Domain Name System</strong><br>O "catálogo telefônico" da internet. Traduz "gmail.com" para o endereço numérico real do servidor do Google. Sem o DNS, você teria que memorizar números como 172.217.28.5.'
-};
-
-function showProto(key, btn) {
-  document.querySelectorAll('.proto-pill').forEach(p => p.style.borderColor = '');
-  btn.style.borderColor = 'var(--color-border-primary)';
-  document.getElementById('proto-detail').innerHTML = protos[key];
-}
-
-function switchTab(name, btn) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  btn.classList.add('active');
-}
+  // Controle de abas: mantém a navegação simples e acessível.
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(tab => tab.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
 </script>
