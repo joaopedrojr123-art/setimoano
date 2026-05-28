@@ -1,687 +1,845 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Site oficial do VII Seminário Temático do GT 6 - Educação Popular da ANPEd, presencial na UNESC, Criciúma/SC, de 09 a 12 de novembro de 2026.">
+  <title>VII Seminário Temático do GT 6 - Educação Popular da ANPEd</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --terra: #9d3f23;
+      --terra-escuro: #642612;
+      --terra-claro: #f9e8de;
+      --verde: #1f6f53;
+      --verde-escuro: #0f4636;
+      --verde-claro: #dff3e9;
+      --dourado: #d89a22;
+      --creme: #fff8ed;
+      --azul: #204a70;
+      --texto: #23211f;
+      --texto-suave: #5d5650;
+      --borda: #e8d7c8;
+      --branco: #ffffff;
+      --sombra: 0 18px 45px rgba(55, 35, 20, 0.14);
+      --raio: 24px;
+      --max: 1180px;
+    }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at top left, rgba(216, 154, 34, .18), transparent 28rem),
+        linear-gradient(180deg, #fffaf3 0%, #ffffff 42%, #fff8ed 100%);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    img, svg { max-width: 100%; }
 
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --blue-50: #E6F1FB; --blue-100: #B5D4F4; --blue-400: #378ADD; --blue-600: #185FA5; --blue-800: #0C447C; --blue-900: #042C53;
-    --amber-50: #FAEEDA; --amber-100: #FAC775; --amber-400: #BA7517; --amber-800: #633806;
-    --teal-50: #E1F5EE; --teal-100: #9FE1CB; --teal-400: #1D9E75; --teal-800: #085041;
-    --coral-50: #FAECE7; --coral-400: #D85A30; --coral-800: #712B13;
-    --purple-50: #EEEDFE; --purple-400: #7F77DD; --purple-800: #3C3489;
-    --green-50: #EAF3DE; --green-400: #639922; --green-800: #27500A;
-  }
+    .topbar {
+      background: var(--verde-escuro);
+      color: #f9fff8;
+      font-size: .92rem;
+    }
+    .topbar .container {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-block: .45rem;
+    }
+    .container { width: min(var(--max), calc(100% - 2rem)); margin-inline: auto; }
 
-  body { font-family: var(--font-sans, 'Segoe UI', sans-serif); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 248, 237, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(157, 63, 35, .12);
+    }
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      text-decoration: none;
+      min-width: 240px;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--terra), var(--verde));
+      box-shadow: 0 10px 24px rgba(31, 111, 83, .24);
+    }
+    .brand strong { display: block; line-height: 1.1; color: var(--terra-escuro); }
+    .brand span { display: block; font-size: .82rem; color: var(--texto-suave); margin-top: .12rem; }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: .2rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    nav a {
+      display: inline-flex;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .93rem;
+      color: var(--texto-suave);
+      padding: .7rem .78rem;
+      border-radius: 999px;
+      transition: .2s ease;
+    }
+    nav a:hover, nav a:focus { background: var(--terra-claro); color: var(--terra-escuro); outline: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 46px;
+      padding: .78rem 1.1rem;
+      border: 0;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--terra); color: #fff; box-shadow: 0 12px 26px rgba(157, 63, 35, .24); }
+    .btn-primary:hover { background: var(--terra-escuro); }
+    .btn-secondary { background: var(--verde); color: #fff; box-shadow: 0 12px 26px rgba(31, 111, 83, .18); }
+    .btn-light { background: #fff; color: var(--terra-escuro); border: 1px solid var(--borda); }
 
-  .wrapper { max-width: 680px; padding: 1rem 0; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3rem, 7vw, 6.5rem) 0 3.5rem;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(110deg, rgba(255, 248, 237, .94), rgba(255, 248, 237, .66)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'%3E%3Cg fill='none' stroke='%239d3f23' stroke-opacity='.18' stroke-width='3'%3E%3Cpath d='M42 407C185 213 276 521 402 332S581 10 781 122'/%3E%3Cpath d='M82 111c88 79 178 67 270 13s195-63 309 35 155 86 206 31'/%3E%3Cpath d='M127 466c112-87 233-91 363-12s244 30 336-65'/%3E%3C/g%3E%3Cg fill='%231f6f53' fill-opacity='.13'%3E%3Ccircle cx='155' cy='132' r='55'/%3E%3Ccircle cx='704' cy='365' r='77'/%3E%3Ccircle cx='486' cy='111' r='32'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
+      z-index: -1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: rgba(31, 111, 83, .1);
+      color: var(--verde-escuro);
+      border: 1px solid rgba(31, 111, 83, .18);
+      padding: .45rem .78rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .9rem;
+      margin-bottom: 1.1rem;
+    }
+    h1, h2, h3 { line-height: 1.12; margin: 0; color: var(--terra-escuro); }
+    h1 { font-size: clamp(2.35rem, 5.5vw, 5.3rem); letter-spacing: -.055em; max-width: 950px; }
+    .subtitle {
+      margin: 1.2rem 0 1.5rem;
+      font-size: clamp(1.12rem, 2vw, 1.35rem);
+      color: var(--texto-suave);
+      max-width: 780px;
+    }
+    .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.5rem 0 2rem; }
+    .hero-card {
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid rgba(157, 63, 35, .16);
+      border-radius: var(--raio);
+      padding: clamp(1.25rem, 3vw, 2rem);
+      box-shadow: var(--sombra);
+    }
+    .info-list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+    .info-list li { display: flex; gap: .85rem; align-items: flex-start; }
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: var(--terra-claro);
+      color: var(--terra-escuro);
+      font-size: 1.25rem;
+    }
+    .info-list strong { display: block; color: var(--verde-escuro); }
+    .info-list span { color: var(--texto-suave); }
 
-  .header-bar {
-    display: flex; align-items: center; gap: 12px;
-    padding: 14px 20px;
-    background: var(--color-background-secondary);
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
-    margin-bottom: 1rem;
-  }
-  .subject-pill {
-    font-size: 11px; font-weight: 500; padding: 3px 10px;
-    border-radius: 20px; white-space: nowrap;
-  }
-  .pill-cd { background: var(--blue-50); color: var(--blue-800); }
-  .pill-md { background: var(--teal-50); color: var(--teal-800); }
-  .header-info { flex: 1; }
-  .header-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
-  .header-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+    section { padding: clamp(3rem, 6vw, 5rem) 0; scroll-margin-top: 95px; }
+    .section-head { max-width: 820px; margin-bottom: 2rem; }
+    .section-kicker { color: var(--verde); text-transform: uppercase; letter-spacing: .12em; font-weight: 900; font-size: .82rem; margin-bottom: .55rem; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.035em; }
+    .section-head p { color: var(--texto-suave); font-size: 1.05rem; margin: 1rem 0 0; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+    .card {
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 1.35rem;
+      box-shadow: 0 12px 30px rgba(55, 35, 20, .07);
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: .65rem; color: var(--verde-escuro); }
+    .card p { color: var(--texto-suave); margin: 0; }
+    .feature-list { margin: 1rem 0 0; padding-left: 1.15rem; color: var(--texto-suave); }
+    .feature-list li { margin: .45rem 0; }
 
-  .nav-tabs {
-    display: flex; gap: 4px;
-    border-bottom: 0.5px solid var(--color-border-tertiary);
-    margin-bottom: 1rem;
-  }
-  .tab-btn {
-    padding: 8px 14px; font-size: 13px; font-weight: 500;
-    background: transparent; border: none; cursor: pointer;
-    color: var(--color-text-secondary);
-    border-bottom: 2px solid transparent; margin-bottom: -1px;
-    transition: color .15s, border-color .15s;
-  }
-  .tab-btn:hover { color: var(--color-text-primary); }
-  .tab-btn.active { color: var(--blue-600); border-bottom-color: var(--blue-600); }
+    .highlight-band {
+      background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+      color: #fff;
+      border-radius: calc(var(--raio) + 10px);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      box-shadow: var(--sombra);
+    }
+    .highlight-band h2, .highlight-band h3 { color: #fff; }
+    .highlight-band p { color: rgba(255, 255, 255, .86); margin: .55rem 0 0; }
 
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
+    .timeline { display: grid; gap: 1rem; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 1.1rem;
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+    }
+    .date-pill {
+      display: inline-flex;
+      justify-content: center;
+      background: var(--verde-claro);
+      color: var(--verde-escuro);
+      border-radius: 999px;
+      padding: .5rem .8rem;
+      font-weight: 900;
+      text-align: center;
+    }
 
-  /* ---- Tab 1: Currículo ---- */
-  .skill-card {
-    padding: 14px 16px;
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
-    margin-bottom: 10px;
-    background: var(--color-background-primary);
-  }
-  .skill-header { display: flex; align-items: flex-start; gap: 10px; }
-  .skill-code {
-    font-size: 11px; font-weight: 500; padding: 4px 8px;
-    border-radius: 6px; white-space: nowrap; flex-shrink: 0;
-    letter-spacing: .4px;
-  }
-  .skill-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
-  .skill-axis { font-size: 11px; color: var(--color-text-secondary); margin-top: 6px; }
-  .skill-connection {
-    font-size: 12px; line-height: 1.5;
-    margin-top: 10px; padding-top: 10px;
-    border-top: 0.5px solid var(--color-border-tertiary);
-    color: var(--color-text-secondary);
-  }
-  .skill-connection strong { color: var(--color-text-primary); font-weight: 500; }
+    .schedule { display: grid; gap: 1rem; }
+    .day-card {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid var(--borda);
+    }
+    .day-card time { color: var(--terra); font-weight: 900; font-size: 1.05rem; }
+    .program-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1rem;
+      padding: .75rem 0;
+      border-bottom: 1px dashed var(--borda);
+    }
+    .program-row:last-child { border-bottom: 0; }
+    .program-row strong { color: var(--verde-escuro); }
 
-  .eval-box {
-    padding: 12px 16px; border-radius: var(--border-radius-md);
-    background: var(--color-background-secondary);
-    border-left: 3px solid var(--color-border-info);
-    font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;
-    margin-top: 12px;
-  }
-  .eval-box strong { color: var(--color-text-primary); font-weight: 500; display: block; margin-bottom: 4px; }
+    .pricing-card {
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+      min-height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(216, 154, 34, .18);
+    }
+    .price { font-size: 2.6rem; line-height: 1; color: var(--terra-escuro); font-weight: 950; }
+    .price small { font-size: 1rem; color: var(--texto-suave); font-weight: 700; }
 
-  /* ---- Tab 2: O que é e-mail ---- */
-  .section-label {
-    font-size: 11px; font-weight: 500; letter-spacing: .6px;
-    color: var(--color-text-tertiary); text-transform: uppercase;
-    margin: 1rem 0 8px;
-  }
-  .timeline { position: relative; padding-left: 24px; }
-  .timeline::before {
-    content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
-    width: 0.5px; background: var(--color-border-tertiary);
-  }
-  .tl-item { position: relative; margin-bottom: 14px; }
-  .tl-dot {
-    position: absolute; left: -24px; top: 4px;
-    width: 10px; height: 10px; border-radius: 50%;
-    border: 2px solid var(--color-background-primary);
-    background: var(--blue-400);
-  }
-  .tl-year { font-size: 11px; font-weight: 500; color: var(--blue-600); margin-bottom: 2px; }
-  .tl-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.5; }
-  .tl-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+    form { display: grid; gap: 1rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    label { display: grid; gap: .35rem; font-weight: 800; color: var(--verde-escuro); }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      min-height: 46px;
+      padding: .78rem .9rem;
+      font: inherit;
+      background: #fffdf9;
+      color: var(--texto);
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: 3px solid rgba(31, 111, 83, .16); border-color: var(--verde); }
+    .note {
+      padding: 1rem;
+      border-radius: 16px;
+      background: var(--terra-claro);
+      color: var(--terra-escuro);
+      border: 1px solid rgba(157, 63, 35, .16);
+      font-weight: 700;
+    }
+    .success-message {
+      display: none;
+      padding: 1rem;
+      border-radius: 16px;
+      background: var(--verde-claro);
+      color: var(--verde-escuro);
+      border: 1px solid rgba(31, 111, 83, .18);
+      font-weight: 800;
+    }
 
-  .hook-box {
-    padding: 12px 16px; border-radius: var(--border-radius-md);
-    background: var(--amber-50); border: 0.5px solid var(--amber-100);
-    font-size: 13px; color: var(--amber-800); line-height: 1.5;
-    margin: 14px 0;
-  }
-  @media (prefers-color-scheme: dark) {
-    .hook-box { background: rgba(186,117,23,.15); border-color: rgba(250,199,117,.2); color: var(--color-text-primary); }
-  }
+    .payment-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .pix-box {
+      border: 2px dashed rgba(31, 111, 83, .32);
+      border-radius: 20px;
+      background: #f7fffb;
+      padding: 1.1rem;
+    }
+    .qr {
+      width: 150px;
+      height: 150px;
+      margin: .75rem 0;
+      border-radius: 16px;
+      background:
+        linear-gradient(90deg, #111 10px, transparent 10px) 0 0/20px 20px,
+        linear-gradient(#111 10px, transparent 10px) 0 0/20px 20px,
+        #fff;
+      border: 10px solid #fff;
+      box-shadow: inset 0 0 0 1px #ddd, 0 8px 20px rgba(0,0,0,.08);
+    }
+    .copy-field { display: flex; gap: .5rem; align-items: center; }
+    .copy-field code { flex: 1; background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: .72rem; overflow: auto; }
 
-  .analogy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
-  .analogy-card {
-    padding: 12px 14px; border-radius: var(--border-radius-md);
-    border: 0.5px solid var(--color-border-tertiary);
-    background: var(--color-background-primary);
-  }
-  .analogy-header { font-size: 12px; font-weight: 500; margin-bottom: 6px; color: var(--color-text-secondary); }
-  .analogy-row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; color: var(--color-text-secondary); }
-  .analogy-row span:last-child { color: var(--color-text-primary); font-weight: 500; }
+    .norm-list { counter-reset: norms; list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+    .norm-list li {
+      counter-increment: norms;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: .85rem;
+      align-items: start;
+      padding: 1rem;
+      border: 1px solid var(--borda);
+      background: #fff;
+      border-radius: 18px;
+    }
+    .norm-list li::before {
+      content: counter(norms);
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #fff;
+      background: var(--terra);
+      font-weight: 900;
+    }
 
-  /* ---- Tab 3: Como funciona ---- */
-  .protocol-flow { margin: 12px 0; }
-  .flow-step {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 12px 14px;
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-md);
-    margin-bottom: 6px;
-    background: var(--color-background-primary);
-    cursor: pointer; transition: border-color .15s;
-  }
-  .flow-step:hover { border-color: var(--color-border-secondary); }
-  .step-num {
-    width: 24px; height: 24px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 500; flex-shrink: 0;
-  }
-  .step-body { flex: 1; }
-  .step-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
-  .step-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; line-height: 1.4; }
-  .step-proto {
-    font-size: 11px; font-weight: 500; padding: 2px 7px;
-    border-radius: 4px; margin-top: 6px; display: inline-block;
-  }
-  .arrow-between { text-align: center; color: var(--color-text-tertiary); font-size: 16px; margin: 2px 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--borda); border-radius: 20px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { text-align: left; padding: .95rem; border-bottom: 1px solid var(--borda); vertical-align: top; }
+    th { background: var(--verde-escuro); color: #fff; }
+    tr:last-child td { border-bottom: 0; }
 
-  .proto-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-  .proto-pill {
-    padding: 6px 12px; border-radius: 20px;
-    font-size: 12px; font-weight: 500;
-    border: 0.5px solid var(--color-border-tertiary);
-    background: var(--color-background-secondary);
-    cursor: pointer; transition: all .15s;
-  }
-  .proto-pill:hover { border-color: var(--color-border-secondary); }
-  .proto-detail {
-    padding: 12px 14px; border-radius: var(--border-radius-md);
-    background: var(--color-background-secondary);
-    font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;
-    min-height: 60px;
-  }
-  .proto-detail strong { color: var(--color-text-primary); font-weight: 500; }
+    footer {
+      background: var(--terra-escuro);
+      color: #fff7ef;
+      padding: 3rem 0 1.5rem;
+    }
+    footer a { color: #fff; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr .8fr .8fr; gap: 2rem; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.16); margin-top: 2rem; padding-top: 1rem; color: rgba(255,255,255,.76); }
 
-  /* ---- Tab 4: Segurança e boas práticas ---- */
-  .practice-list { list-style: none; }
-  .practice-item {
-    display: flex; align-items: flex-start; gap: 12px;
-    padding: 12px 0;
-    border-bottom: 0.5px solid var(--color-border-tertiary);
-  }
-  .practice-item:last-child { border-bottom: none; }
-  .practice-icon {
-    width: 32px; height: 32px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px; flex-shrink: 0;
-  }
-  .practice-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
-  .practice-desc { font-size: 12px; color: var(--color-text-secondary); margin-top: 3px; line-height: 1.4; }
-  .practice-tip {
-    font-size: 12px; color: var(--green-400); margin-top: 4px; font-weight: 500;
-  }
+    .floating-cta {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 30;
+      display: flex;
+      gap: .55rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .muted { color: var(--texto-suave); }
 
-  .email-structure { margin: 14px 0; }
-  .email-mock {
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
-    overflow: hidden; background: var(--color-background-primary);
-  }
-  .email-mock-header {
-    padding: 10px 14px; background: var(--color-background-secondary);
-    border-bottom: 0.5px solid var(--color-border-tertiary);
-    font-size: 11px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: .3px;
-  }
-  .email-field {
-    display: flex; align-items: center; gap: 10px;
-    padding: 9px 14px; border-bottom: 0.5px solid var(--color-border-tertiary);
-    font-size: 13px;
-  }
-  .email-field-label { font-weight: 500; color: var(--color-text-secondary); min-width: 56px; }
-  .email-field-val { color: var(--color-text-primary); }
-  .email-field-tag {
-    margin-left: auto; font-size: 11px; padding: 2px 7px;
-    border-radius: 4px; font-weight: 500; flex-shrink: 0;
-  }
-  .email-body { padding: 14px; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
-
-  /* ---- Tab 5: Roteiro da Aula ---- */
-  .lesson-block {
-    padding: 14px 16px;
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
-    margin-bottom: 10px;
-    background: var(--color-background-primary);
-  }
-  .lesson-block-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .lesson-block-badge {
-    font-size: 11px; font-weight: 500; padding: 3px 10px;
-    border-radius: 20px; flex-shrink: 0;
-  }
-  .lesson-block-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
-  .lesson-steps { list-style: none; }
-  .lesson-step {
-    display: flex; gap: 10px; padding: 6px 0;
-    border-bottom: 0.5px solid var(--color-border-tertiary); align-items: flex-start;
-  }
-  .lesson-step:last-child { border-bottom: none; }
-  .ls-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    margin-top: 6px; flex-shrink: 0;
-  }
-  .ls-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.4; }
-  .ls-text strong { color: var(--color-text-primary); font-weight: 500; }
-  .duration-chip {
-    font-size: 11px; color: var(--color-text-tertiary);
-    margin-left: auto; flex-shrink: 0; align-self: center;
-  }
-</style>
-
-<div class="wrapper">
-  <div class="header-bar">
-    <div class="header-info">
-      <div class="header-title">Letramento Digital — 7º Ano</div>
-      <div class="header-sub">E-mail: criação e uso funcional · Aulas 1 e 2</div>
-    </div>
-    <span class="subject-pill pill-cd">Cultura Digital</span>
-    <span class="subject-pill pill-md">Mundo Digital</span>
-  </div>
-
-  <nav class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('curriculo',this)">Currículo</button>
-    <button class="tab-btn" onclick="switchTab('oque',this)">O que é</button>
-    <button class="tab-btn" onclick="switchTab('funciona',this)">Como funciona</button>
-    <button class="tab-btn" onclick="switchTab('seguranca',this)">Segurança</button>
-    <button class="tab-btn" onclick="switchTab('roteiro',this)">Roteiro</button>
-  </nav>
-
-  <!-- TAB 1: CURRÍCULO -->
-  <div id="tab-curriculo" class="tab-panel active">
-    <div class="section-label">Habilidades relacionadas</div>
-
-    <div class="skill-card">
-      <div class="skill-header">
-        <span class="skill-code" style="background:var(--teal-50);color:var(--teal-800)">EF07CO06</span>
-        <div>
-          <div class="skill-text">Compreender o papel de protocolos para a transmissão de dados.</div>
-          <div class="skill-axis">Eixo: Mundo Digital</div>
-        </div>
-      </div>
-      <div class="skill-connection">
-        <strong>Conexão direta com o e-mail.</strong> O próprio currículo usa o envio de e-mail como exemplo de protocolo. Quando um aluno clica em "Enviar", o sistema usa o protocolo SMTP — um conjunto de regras que faz computadores do mundo inteiro se entenderem.
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-header">
-        <span class="skill-code" style="background:var(--blue-50);color:var(--blue-800)">EF07CO11</span>
-        <div>
-          <div class="skill-text">Criar, documentar e publicar, de forma individual ou colaborativa, produtos usando recursos de tecnologia.</div>
-          <div class="skill-axis">Eixo: Cultura Digital</div>
-        </div>
-      </div>
-      <div class="skill-connection">
-        <strong>O e-mail é o canal de entrega do trabalho.</strong> O aluno cria o texto do mito, digitaliza, e usa o e-mail para publicar e compartilhar a produção autoral — fechando o ciclo criação → publicação.
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <div class="skill-header">
-        <span class="skill-code" style="background:var(--coral-50);color:var(--coral-800)">EF07CO07</span>
-        <div>
-          <div class="skill-text">Identificar problemas de segurança cibernética e experimentar formas de proteção.</div>
-          <div class="skill-axis">Eixo: Mundo Digital</div>
-        </div>
-      </div>
-      <div class="skill-connection">
-        <strong>Ponto de entrada natural.</strong> Ao criar uma conta com senha forte e aprender sobre anexos maliciosos, os alunos praticam segurança digital no contexto real do e-mail.
-      </div>
-    </div>
-
-    <div class="eval-box">
-      <strong>Critério de avaliação do plano de aula</strong>
-      "Utilizar recursos tecnológicos (Word, e-mail, Canva) para produção e exposição de trabalhos autorais" — essa aula cobre diretamente o segundo item dessa lista.
-    </div>
-  </div>
-
-  <!-- TAB 2: O QUE É -->
-  <div id="tab-oque" class="tab-panel">
-    <div class="section-label">Definição simples</div>
-    <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:14px">
-      E-mail (abreviação de <em>electronic mail</em>, correio eletrônico) é uma forma de comunicação digital <strong style="color:var(--color-text-primary);font-weight:500">assíncrona</strong> — quem envia e quem recebe não precisam estar online ao mesmo tempo. Diferente do WhatsApp, não há expectativa de resposta imediata.
-    </p>
-
-    <div class="analogy-grid">
-      <div class="analogy-card">
-        <div class="analogy-header">Carta física</div>
-        <div class="analogy-row"><span>Remetente</span><span>De:</span></div>
-        <div class="analogy-row"><span>Destinatário</span><span>Para:</span></div>
-        <div class="analogy-row"><span>Assunto no envelope</span><span>Assunto</span></div>
-        <div class="analogy-row"><span>Texto da carta</span><span>Corpo</span></div>
-        <div class="analogy-row"><span>Documento junto</span><span>Anexo</span></div>
-      </div>
-      <div class="analogy-card">
-        <div class="analogy-header">E-mail digital</div>
-        <div class="analogy-row"><span>De:</span><span>seu@gmail.com</span></div>
-        <div class="analogy-row"><span>Para:</span><span>prof@escola.com</span></div>
-        <div class="analogy-row"><span>Assunto:</span><span>Mito – 7º ano</span></div>
-        <div class="analogy-row"><span>Corpo:</span><span>Olá professor...</span></div>
-        <div class="analogy-row"><span>Anexo:</span><span>mito.docx</span></div>
-      </div>
-    </div>
-
-    <div class="section-label" style="margin-top:1rem">Uma breve história</div>
-
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-year">1971</div>
-        <div class="tl-text">Ray Tomlinson envia a primeira mensagem eletrônica entre dois computadores.</div>
-        <div class="tl-sub">Ele também escolhe o símbolo @ para separar usuário do servidor — símbolo que você usa até hoje para marcar pessoas no Instagram.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-year">Anos 80–90</div>
-        <div class="tl-text">O e-mail se torna ferramenta corporativa padrão.</div>
-        <div class="tl-sub">Empresas substituem o fax e o memorando impresso.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-year">1996</div>
-        <div class="tl-text">Hotmail lança o primeiro webmail gratuito para o público geral.</div>
-        <div class="tl-sub">Qualquer pessoa com acesso à internet poderia ter um e-mail.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-dot" style="background:var(--blue-600)"></div>
-        <div class="tl-year">2004</div>
-        <div class="tl-text">Google lança o Gmail com 1 GB de armazenamento — algo inédito na época.</div>
-        <div class="tl-sub">Hoje é o provedor mais usado no mundo, com mais de 1,8 bilhão de contas.</div>
-      </div>
-    </div>
-
-    <div class="hook-box">
-      Gancho para a turma: "O @ que vocês usam para marcar amigos no Instagram foi inventado em 1971 para uma tecnologia completamente diferente — o e-mail."
-    </div>
-  </div>
-
-  <!-- TAB 3: COMO FUNCIONA -->
-  <div id="tab-funciona" class="tab-panel">
-    <div class="section-label">O caminho de um e-mail</div>
-    <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:12px">
-      Quando você aperta "Enviar", a mensagem não vai direto para a caixa do destinatário. Ela percorre um caminho:
-    </p>
-
-    <div class="protocol-flow">
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--blue-50);color:var(--blue-800)">1</div>
-        <div class="step-body">
-          <div class="step-title">Seu dispositivo</div>
-          <div class="step-desc">Você digita, anexa o arquivo e clica em Enviar. O cliente de e-mail (Gmail, Outlook) prepara a mensagem.</div>
-        </div>
-      </div>
-      <div class="arrow-between">↓</div>
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--teal-50);color:var(--teal-800)">2</div>
-        <div class="step-body">
-          <div class="step-title">Servidor do Gmail (Google)</div>
-          <div class="step-desc">Seu provedor recebe a mensagem e verifica: o endereço de destino existe? A mensagem parece spam?</div>
-          <span class="step-proto" style="background:var(--teal-50);color:var(--teal-800)">protocolo SMTP</span>
-        </div>
-      </div>
-      <div class="arrow-between">↓</div>
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--blue-50);color:var(--blue-800)">3</div>
-        <div class="step-body">
-          <div class="step-title">Internet</div>
-          <div class="step-desc">A mensagem viaja como pacotes de dados pela rede, podendo passar por vários países em milissegundos.</div>
-        </div>
-      </div>
-      <div class="arrow-between">↓</div>
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--teal-50);color:var(--teal-800)">4</div>
-        <div class="step-body">
-          <div class="step-title">Servidor do destinatário</div>
-          <div class="step-desc">O servidor do professor (escola, Gmail, Outlook) recebe e guarda a mensagem até ele abrir.</div>
-          <span class="step-proto" style="background:var(--purple-50);color:var(--purple-800)">protocolo IMAP / POP3</span>
-        </div>
-      </div>
-      <div class="arrow-between">↓</div>
-      <div class="flow-step">
-        <div class="step-num" style="background:var(--green-50);color:var(--green-800)">5</div>
-        <div class="step-body">
-          <div class="step-title">Caixa de entrada do professor</div>
-          <div class="step-desc">Quando o professor abre o e-mail, o cliente de e-mail dele busca a mensagem no servidor.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-label" style="margin-top:1rem">Protocolos — clique para saber mais</div>
-    <div class="proto-pills">
-      <button class="proto-pill" onclick="showProto('smtp',this)">SMTP</button>
-      <button class="proto-pill" onclick="showProto('imap',this)">IMAP</button>
-      <button class="proto-pill" onclick="showProto('http',this)">HTTPS</button>
-      <button class="proto-pill" onclick="showProto('dns',this)">DNS</button>
-    </div>
-    <div class="proto-detail" id="proto-detail">
-      Clique em um protocolo para ver o que ele faz.
-    </div>
-
-    <div class="hook-box" style="margin-top:14px">
-      Analogia para a turma: "Mandar um e-mail é como enviar uma carta pelos Correios — ela passa por uma agência, vai para um centro de distribuição, chega em outra agência e só então chega na caixa do destinatário. A diferença é que o e-mail faz isso em segundos."
+    @media (max-width: 920px) {
+      .hero-grid, .grid-2, .grid-3, .highlight-band, .payment-panel, .footer-grid { grid-template-columns: 1fr; }
+      .navbar { align-items: flex-start; flex-direction: column; padding: .85rem 0; }
+      nav ul { justify-content: flex-start; }
+      .day-card, .timeline-item { grid-template-columns: 1fr; }
+      .floating-cta { position: static; width: min(var(--max), calc(100% - 2rem)); margin: 0 auto 1rem; }
+    }
+    @media (max-width: 620px) {
+      .topbar .container { align-items: flex-start; flex-direction: column; }
+      .form-grid { grid-template-columns: 1fr; }
+      .program-row { grid-template-columns: 1fr; gap: .2rem; }
+      .brand { min-width: auto; }
+      nav a { font-size: .86rem; padding: .55rem .62rem; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>📍 UNESC · Criciúma/SC · Evento presencial</span>
+      <span>📅 09 a 12 de novembro de 2026 · ☎ (48) 3431-2594</span>
     </div>
   </div>
 
-  <!-- TAB 4: SEGURANÇA -->
-  <div id="tab-seguranca" class="tab-panel">
-    <div class="section-label">Estrutura de um e-mail profissional</div>
+  <header aria-label="Cabeçalho do site">
+    <div class="container navbar">
+      <a class="brand" href="#inicio" aria-label="Página inicial do seminário">
+        <span class="brand-mark">GT6</span>
+        <span><strong>VII Seminário Temático</strong><span>Educação Popular da ANPEd</span></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#apresentacao">Apresentação</a></li>
+          <li><a href="#programacao">Programação</a></li>
+          <li><a href="#inscricao">Inscrição</a></li>
+          <li><a href="#submissao">Submissão</a></li>
+          <li><a href="#normas">Normas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <div class="email-structure">
-      <div class="email-mock">
-        <div class="email-mock-header">Novo e-mail</div>
-        <div class="email-field">
-          <span class="email-field-label">Para:</span>
-          <span class="email-field-val">professor.fernando@escola.com</span>
-          <span class="email-field-tag" style="background:var(--teal-50);color:var(--teal-800)">destinatário</span>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">VII Seminário Temático do GT 6 - Educação Popular da ANPEd</div>
+          <h1 id="hero-title">Educação Popular e experiências democráticas</h1>
+          <p class="subtitle">Desafios em tempos de ameaças à soberania e à democracia. Encontro presencial para estudantes, docentes, pesquisadores/as e movimentos sociais populares.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#inscricao">Fazer inscrição</a>
+            <a class="btn btn-secondary" href="#submissao">Submeter trabalho</a>
+            <a class="btn btn-light" href="#programacao">Ver programação</a>
+          </div>
+          <p class="muted"><strong>Submissões:</strong> 15/06/2026 a 14/08/2026 · <strong>Inscrições ouvintes:</strong> até 06/11/2026</p>
         </div>
-        <div class="email-field">
-          <span class="email-field-label">Assunto:</span>
-          <span class="email-field-val">Mito – Ana e João – 7º ano</span>
-          <span class="email-field-tag" style="background:var(--blue-50);color:var(--blue-800)">identifica o e-mail</span>
+        <aside class="hero-card" aria-label="Informações essenciais do evento">
+          <ul class="info-list">
+            <li><span class="icon">📅</span><span><strong>Quando</strong><span>09 a 12 de novembro de 2026</span></span></li>
+            <li><span class="icon">🏛️</span><span><strong>Onde</strong><span>Universidade do Extremo Sul Catarinense (UNESC), Criciúma/SC</span></span></li>
+            <li><span class="icon">🎤</span><span><strong>Modalidade</strong><span>Presencial, com comunicações orais e mesas redondas</span></span></li>
+            <li><span class="icon">💳</span><span><strong>Investimento</strong><span>R$ 50,00 para estudantes/profissionais da educação e R$ 80,00 para pesquisadores de PPGs</span></span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="apresentacao" aria-labelledby="apresentacao-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Apresentação</div>
+          <h2 id="apresentacao-title">Um encontro para fortalecer a democracia, a soberania e a Educação Popular.</h2>
+          <p>O seminário reunirá estudantes da graduação, professores/as da Educação Básica e Superior, pesquisadores/as do campo da Educação Popular e movimentos sociais populares para socializar experiências, reflexões e pesquisas.</p>
         </div>
-        <div class="email-field">
-          <span class="email-field-label">Anexo:</span>
-          <span class="email-field-val">mito_ana_joao.docx</span>
-          <span class="email-field-tag" style="background:var(--purple-50);color:var(--purple-800)">arquivo</span>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Finalidade do evento</h3>
+            <p>Socializar experiências e pesquisas em torno da Educação Popular, especialmente sobre o tema “Educação Popular e experiências democráticas: desafios em tempos de ameaças à soberania e à democracia”.</p>
+            <ul class="feature-list">
+              <li>Fortalecimento da democracia e da soberania nacional.</li>
+              <li>Defesa do direito à educação, de ensinar e aprender sem coações.</li>
+              <li>Práticas solidárias, colaborativas e comprometidas com justiça social.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Horizonte formativo</h3>
+            <p>As atividades se articulam aos princípios da Educação Popular: diálogo, construção compartilhada do conhecimento, amorosidade, problematização, projeto democrático e popular, convivência não hierarquizada e emancipação.</p>
+          </article>
         </div>
-        <div class="email-body">
-          <p><strong>Olá, professor Fernando.</strong></p>
-          <p style="margin-top:8px">Segue em anexo o trabalho do mito produzido pela Ana Souza e pelo João Lima, da turma 7º A.</p>
-          <p style="margin-top:8px">Qualquer dúvida, estamos à disposição.</p>
-          <p style="margin-top:8px">Atenciosamente,<br><strong>Ana e João — 7º A</strong></p>
+
+        <div class="highlight-band" style="margin-top: 1.4rem;">
+          <div>
+            <h3>Mesa de abertura</h3>
+            <p>“A educação popular em tempos de ameaças à soberania e à democracia: olhares decoloniais”.</p>
+          </div>
+          <a class="btn btn-light" href="#programacao">Acompanhar confirmação</a>
         </div>
+      </div>
+    </section>
+
+    <section id="programacao" aria-labelledby="programacao-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Programação</div>
+          <h2 id="programacao-title">Agenda preliminar</h2>
+          <p>A programação está em estágio de confirmação de nomes. Cada dia oferecerá um eixo temático, apresentações de trabalhos no turno da manhã e mesas redondas no turno da tarde.</p>
+        </div>
+        <div class="schedule">
+          <article class="day-card">
+            <time datetime="2026-11-09">09/11<br>Segunda</time>
+            <div>
+              <div class="program-row"><span>Manhã</span><strong>Credenciamento e acolhida dos participantes</strong></div>
+              <div class="program-row"><span>Tarde</span><strong>Mesa de abertura: olhares decoloniais sobre educação popular, soberania e democracia</strong></div>
+              <div class="program-row"><span>Noite</span><strong>Atividade cultural e integração</strong></div>
+            </div>
+          </article>
+          <article class="day-card">
+            <time datetime="2026-11-10">10/11<br>Terça</time>
+            <div>
+              <div class="program-row"><span>Manhã</span><strong>Sessões de comunicação oral — Eixo 1</strong></div>
+              <div class="program-row"><span>Tarde</span><strong>Mesa redonda: experiências internacionais de educação popular</strong></div>
+            </div>
+          </article>
+          <article class="day-card">
+            <time datetime="2026-11-11">11/11<br>Quarta</time>
+            <div>
+              <div class="program-row"><span>Manhã</span><strong>Sessões de comunicação oral — Eixo 2</strong></div>
+              <div class="program-row"><span>Tarde</span><strong>Mesa redonda: interseccionalidade e Educação Popular</strong></div>
+            </div>
+          </article>
+          <article class="day-card">
+            <time datetime="2026-11-12">12/11<br>Quinta</time>
+            <div>
+              <div class="program-row"><span>Manhã</span><strong>Sessões de comunicação oral — Eixo 3</strong></div>
+              <div class="program-row"><span>Tarde</span><strong>Mesa de encerramento, avaliação e encaminhamentos</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="inscricao" aria-labelledby="inscricao-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Inscrição e pagamento</div>
+          <h2 id="inscricao-title">Inscreva-se e escolha a forma de pagamento.</h2>
+          <p>Podem se inscrever profissionais da educação, pesquisadores/as, professores/as, alunos/as, egressos/as de instituições de ensino superior e ativistas de movimentos sociais.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card pricing-card">
+            <h3>Estudantes e profissionais da educação</h3>
+            <div class="price">R$ 50 <small>,00</small></div>
+            <p>Categoria para estudantes, docentes e profissionais da educação básica e demais participantes ouvintes.</p>
+          </article>
+          <article class="card pricing-card">
+            <h3>Pesquisadores/as de PPGs</h3>
+            <div class="price">R$ 80 <small>,00</small></div>
+            <p>Categoria destinada a pesquisadores/as vinculados/as a Programas de Pós-Graduação.</p>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top: 1.4rem; align-items: start;">
+          <article class="card">
+            <h3>Formulário de inscrição</h3>
+            <form id="registration-form">
+              <div class="form-grid">
+                <label>Nome completo<input name="nome" required autocomplete="name" placeholder="Seu nome completo"></label>
+                <label>E-mail<input name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+                <label>Telefone<input name="telefone" autocomplete="tel" placeholder="(00) 00000-0000"></label>
+                <label>Instituição<input name="instituicao" placeholder="Instituição ou movimento social"></label>
+                <label>Categoria
+                  <select name="categoria" required id="category-select">
+                    <option value="50">Estudante/profissional da educação — R$ 50,00</option>
+                    <option value="80">Pesquisador/a de PPG — R$ 80,00</option>
+                  </select>
+                </label>
+                <label>Tipo de participação
+                  <select name="participacao" required>
+                    <option>Ouvinte</option>
+                    <option>Apresentador/a de trabalho aprovado</option>
+                    <option>Comissão/Convidado/a</option>
+                  </select>
+                </label>
+              </div>
+              <label>Observações<textarea name="observacoes" placeholder="Informe necessidades de acessibilidade, vínculo institucional ou outras observações."></textarea></label>
+              <button class="btn btn-primary" type="submit">Gerar inscrição e instruções de pagamento</button>
+              <div class="success-message" id="registration-success">Inscrição registrada localmente. Confira abaixo as opções de pagamento e envie o comprovante para a secretaria do evento.</div>
+            </form>
+          </article>
+          <aside class="card">
+            <h3>Pagamento integrado</h3>
+            <p>Este protótipo já reserva a área para integração com gateway de pagamento. Enquanto a integração oficial não for conectada, use as instruções abaixo como fluxo de pagamento por PIX ou cartão.</p>
+            <div class="payment-panel">
+              <div class="pix-box">
+                <strong>PIX</strong>
+                <div class="qr" role="img" aria-label="QR Code ilustrativo para pagamento PIX"></div>
+                <div class="copy-field"><code id="pix-code">PIX-UNESC-ANPED-GT6-2026</code><button class="btn btn-secondary" type="button" onclick="copyPix()">Copiar</button></div>
+              </div>
+              <div class="pix-box">
+                <strong>Cartão ou boleto</strong>
+                <p class="muted">Conecte aqui PagSeguro, Mercado Pago, Stripe ou outro gateway institucional.</p>
+                <a class="btn btn-primary" href="mailto:edu.popular2026@gmail.com?subject=Pagamento%20-%20VII%20Semin%C3%A1rio%20GT6">Solicitar link de pagamento</a>
+              </div>
+            </div>
+            <p class="note" style="margin-top: 1rem;">Para garantir certificado e apresentação de trabalho aprovado, a inscrição deve estar paga até a data do evento.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="submissao" aria-labelledby="submissao-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Submissão de trabalhos</div>
+          <h2 id="submissao-title">Submeta seu resumo expandido pelo site.</h2>
+          <p>Para submeter trabalhos, não é necessário fazer inscrição previamente. Após a divulgação dos trabalhos aprovados, a inscrição paga garante participação, certificado e apresentação.</p>
+        </div>
+
+        <div class="timeline" aria-label="Cronograma de submissão e avaliação">
+          <div class="timeline-item"><span class="date-pill">15/06 a 14/08/2026</span><div><strong>Período de submissão de trabalhos</strong><p class="muted">Envio de resumo expandido nas modalidades aceitas.</p></div></div>
+          <div class="timeline-item"><span class="date-pill">24/08 a 24/09/2026</span><div><strong>Período de avaliação</strong><p class="muted">Análise pela Comissão Científica, preservando anonimato.</p></div></div>
+          <div class="timeline-item"><span class="date-pill">Até 30/09/2026</span><div><strong>Divulgação dos trabalhos aceitos</strong><p class="muted">Data ajustada para 2026 em coerência com o cronograma do evento.</p></div></div>
+          <div class="timeline-item"><span class="date-pill">06/11/2026</span><div><strong>Data limite para inscrições como ouvinte</strong><p class="muted">Participantes com trabalhos aprovados devem regularizar a inscrição até o evento.</p></div></div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 1.4rem; align-items: start;">
+          <article class="card">
+            <h3>Formulário de submissão</h3>
+            <form id="submission-form">
+              <div class="form-grid">
+                <label>Autor/a principal<input name="autor" required placeholder="Nome sem abreviações"></label>
+                <label>E-mail do/a autor/a<input name="email" type="email" required placeholder="autor@email.com"></label>
+                <label>Modalidade
+                  <select name="modalidade" required>
+                    <option>Trabalho finalizado</option>
+                    <option>Trabalho em andamento</option>
+                    <option>Relato de experiência</option>
+                  </select>
+                </label>
+                <label>Eixo temático
+                  <select name="eixo" required>
+                    <option>1 – Experiências internacionais de educação popular</option>
+                    <option>2 – Interseccionalidade e Educação Popular</option>
+                    <option>3 – Educação Popular e saúde</option>
+                  </select>
+                </label>
+              </div>
+              <label>Título do trabalho<input name="titulo" required placeholder="Título do resumo expandido"></label>
+              <label>Coautores/as<textarea name="coautores" placeholder="Até 5 coautores/as, incluindo orientador/a, se houver."></textarea></label>
+              <label>Resumo expandido<textarea name="resumo" required minlength="500" placeholder="Cole aqui o texto entre 5.000 e 8.000 caracteres com espaços, sem identificação de autoria."></textarea></label>
+              <label>Arquivo do trabalho<input name="arquivo" type="file" accept=".pdf,.doc,.docx,.odt"></label>
+              <label><input type="checkbox" required style="width:auto; min-height:auto; display:inline-block; margin-right:.5rem;"> Declaro que o texto é inédito, está sem identificação de autoria e atende às normas do evento.</label>
+              <button class="btn btn-secondary" type="submit">Enviar trabalho para avaliação</button>
+              <div class="success-message" id="submission-success">Trabalho registrado localmente. Em produção, este envio será direcionado à área administrativa e à Comissão Científica.</div>
+            </form>
+          </article>
+          <aside class="card">
+            <h3>Eixos temáticos</h3>
+            <ul class="feature-list">
+              <li><strong>1 – Experiências internacionais de educação popular:</strong> diálogos, fundamentos históricos, teórico-metodológicos e epistemológicos no Brasil, América Latina e outros países.</li>
+              <li><strong>2 – Interseccionalidade e Educação Popular:</strong> diversidades em experiências escolares e não escolares, rurais e urbanas.</li>
+              <li><strong>3 – Educação Popular e saúde:</strong> cuidados emancipadores e valorização do cuidado nas classes populares.</li>
+            </ul>
+            <div class="note" style="margin-top: 1rem;">Cada autor/a pode inscrever apenas um trabalho como autor/a principal. O trabalho pode ter no máximo um/a autor/a e até cinco coautores/as.</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="normas" aria-labelledby="normas-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Normas para submissão</div>
+          <h2 id="normas-title">Regras gerais, avaliação, anais e certificados.</h2>
+          <p>Os trabalhos devem ser submetidos em formato de resumo expandido, com objetivo anunciado, desenvolvimento, considerações e referências, contendo entre 5.000 e 8.000 caracteres com espaços.</p>
+        </div>
+        <div class="grid-2" style="align-items: start;">
+          <article>
+            <ol class="norm-list">
+              <li>É responsabilidade do/a autor/a incluir todas as informações solicitadas no momento da submissão, sem inclusão posterior de dados ou alterações no texto enviado.</li>
+              <li>O texto/proposta deve ser inédito e não pode ter sido apresentado ou publicado em outro evento científico.</li>
+              <li>Serão publicados nos Anais apenas os trabalhos aprovados e apresentados.</li>
+              <li>Os textos não devem conter identificação de autoria, orientador/a ou referências explícitas que quebrem o anonimato; pode constar referência a grupo de pesquisa.</li>
+              <li>Autores/as devem observar conduta ética, preservação de direitos autorais, rigor científico, qualidade editorial, correção da linguagem e normas técnicas da ABNT.</li>
+              <li>Ao enviar o texto, autores/as cedem à UNESC, por meio da coordenação do evento, os direitos autorais para edição digital dos Anais.</li>
+            </ol>
+          </article>
+          <aside class="card">
+            <h3>Templates e apresentação</h3>
+            <p>Disponibilize aqui os modelos oficiais de resumo expandido para trabalho finalizado, trabalho em andamento e relato de experiência.</p>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="#" download>Template: trabalho finalizado/em andamento</a>
+              <a class="btn btn-light" href="#" download>Template: relato de experiência</a>
+            </div>
+            <ul class="feature-list">
+              <li>Todas as apresentações serão orais.</li>
+              <li>O uso de PowerPoint é opcional e livre.</li>
+              <li>Cada apresentação terá tempo limite de 15 minutos.</li>
+              <li>Mesas de apresentação terão debatedores/as para fomentar o diálogo.</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="grid-2" style="margin-top: 1.4rem;">
+          <article class="card">
+            <h3>Processo de avaliação</h3>
+            <p>O trabalho será encaminhado a membros da Comissão Científica. Encerrado o processo de revisão, o/a autor/a será informado/a pela página do evento sobre aceitação ou não aceitação. Não caberá recurso.</p>
+            <ul class="feature-list">
+              <li>Relevância e pertinência para a pesquisa em Educação Popular.</li>
+              <li>Consistência e rigor teórico-metodológico.</li>
+              <li>Interlocução com a produção da área.</li>
+              <li>Originalidade e contribuição para o conhecimento.</li>
+              <li>Clareza, correção gramatical e atendimento às normas.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Anais e certificados</h3>
+            <p>O certificado de apresentação será fornecido aos/às autores/as que realizarem a apresentação. Participantes ouvintes inscritos/as também receberão certificado de participação, disponível em até 30 dias após o evento.</p>
+            <ul class="feature-list">
+              <li>Edição VI - Seminário Temático do GT6 - 2024</li>
+              <li>Edição V - UFPE/Recife - 2022</li>
+              <li>Edição IV - Unisinos/São Leopoldo - 2020</li>
+              <li>Edição III - UFF/Niterói - 2018</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="comissoes" aria-labelledby="comissoes-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Comissões</div>
+          <h2 id="comissoes-title">Organização e Comitê Científico</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Comissão Organizadora</h3>
+            <p>Janine Moreira – UNESC; Camila Citadin Milaneze - UNESC; Carlos Renato Carola - UNESC; Dione Matos de Souza Cardoso - UNESC; Douglas Vaz Franco - UNESC; Fabiana Eckhardt - UFF; Fabiana Rodrigues de Sousa de Sante - USF; Fabiane Ferraz - UNESC; Leila Gonçalves - UNESC; Márcia Dal Toé Nazário Bardini - UNESC; Orlandil De Lima Moreira - UFPB; Sandro de Castro Pitano – FURG; Tiago Zanquêta de Souza - UNIUBE.</p>
+          </article>
+          <article class="card">
+            <h3>Comitê Científico</h3>
+            <p>Cheron Zanini Moretti – UNISC; Danilo Seithi Kato - UFTM/USP; Edla Eggert – PUC/RS; Iraí Maria de Campos Teixeira – UFSCar; Jacks Soratto - UNESC; Maria Teresa Esteban Do Valle - UFF; Maria Tereza Goudard Tavares - UERJ; Valéria Oliveira de Vasconcelos - UNIVAS.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hoteis" aria-labelledby="hoteis-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Hospedagem</div>
+          <h2 id="hoteis-title">Hotéis e acomodações em Criciúma</h2>
+          <p>Valores são referências informadas para duas pessoas e podem variar conforme data de consulta e disponibilidade.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Hotel / Acomodação</th><th>Faixa de preço</th><th>Distância da UNESC</th><th>Observações</th></tr></thead>
+            <tbody>
+              <tr><td>Hotel Zata e Flats</td><td>A partir de R$ 90</td><td>Aprox. 4,8 km</td><td>Estacionamento e Wi-Fi grátis. Site: www.hotelzata.com.br</td></tr>
+              <tr><td>Tri Hotel Criciúma</td><td>A partir de R$ 130</td><td>Cerca de 4,5 km</td><td>Rede conhecida na cidade.</td></tr>
+              <tr><td>Hotel Darolt Criciúma</td><td>A partir de R$ 180</td><td>Aprox. 3,2 km</td><td>Hotel 4 estrelas na região central. Site: hoteldarolt.com.br</td></tr>
+              <tr><td>Ibis Criciúma</td><td>A partir de R$ 227</td><td>Cerca de 4 km</td><td>Rede internacional próxima a avenidas principais.</td></tr>
+              <tr><td>Goldmen Business Criciúma</td><td>A partir de R$ 70</td><td>Aprox. 4,1 km</td><td>Bom custo-benefício e café da manhã incluso.</td></tr>
+              <tr><td>Ok Inn Hotel Criciúma</td><td>A partir de R$ 90</td><td>Aprox. 7 km</td><td>Opção mais afastada, com boas avaliações.</td></tr>
+              <tr><td>Soratur Hotel & Coworking</td><td>A partir de R$ 105</td><td>Aprox. 4,5 km</td><td>Localização central e estrutura para trabalho.</td></tr>
+              <tr><td>Colle Tourist Hotel</td><td>A partir de R$ 106</td><td>Aprox. 4,5 km</td><td>Café da manhã e Wi-Fi inclusos.</td></tr>
+              <tr><td>Tri Hotel Premium Criciúma</td><td>A partir de R$ 190</td><td>Aprox. 4,5 km</td><td>Categoria superior da rede Tri Hotel.</td></tr>
+              <tr><td>Rede Andrade Criciúma</td><td>A partir de R$ 90</td><td>Aprox. 4,3 km</td><td>Rede econômica.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="container footer-grid">
+      <div>
+        <h2>VII Seminário Temático do GT 6</h2>
+        <p>Educação Popular e experiências democráticas: desafios em tempos de ameaças à soberania e à democracia.</p>
+      </div>
+      <div>
+        <h3>Secretaria do Evento</h3>
+        <p>Telefone: <a href="tel:+554834312594">(48) 3431-2594</a><br>E-mail: <a href="mailto:edu.popular2026@gmail.com">edu.popular2026@gmail.com</a></p>
+      </div>
+      <div>
+        <h3>Endereço</h3>
+        <p>Universidade do Extremo Sul Catarinense - UNESC<br>Av. Universitária, 1105<br>Bairro Universitário<br>88.806-000 Criciúma/SC</p>
       </div>
     </div>
+    <div class="container footer-bottom">© 2026 VII Seminário Temático do GT 6 - Educação Popular da ANPEd. Site com formulários preparados para integração administrativa.</div>
+  </footer>
 
-    <div class="section-label" style="margin-top:1rem">Boas práticas e segurança</div>
-    <ul class="practice-list">
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--blue-50)">🔑</div>
-        <div>
-          <div class="practice-title">Senha forte</div>
-          <div class="practice-desc">Misture letras maiúsculas, minúsculas, números e símbolos. Não use datas de aniversário ou nomes.</div>
-          <div class="practice-tip">Ex: Sol@7Flores! → difícil de adivinhar, fácil de lembrar</div>
-        </div>
-      </div>
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--teal-50)">👤</div>
-        <div>
-          <div class="practice-title">Endereço profissional</div>
-          <div class="practice-desc">Para a conta que vão criar, orientar usar nome + sobrenome, não apelidos.</div>
-          <div class="practice-tip">ana.souza@gmail.com em vez de gatinholindo2010@gmail.com</div>
-        </div>
-      </div>
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--amber-50)">📎</div>
-        <div>
-          <div class="practice-title">Cuidado com anexos de desconhecidos</div>
-          <div class="practice-desc">Malware (vírus, ransomware) entra muitas vezes por anexos de e-mail. Nunca abrir arquivos de remetentes desconhecidos.</div>
-          <div class="practice-tip">Conexão com EF07CO07 — segurança cibernética</div>
-        </div>
-      </div>
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--coral-50)">✉️</div>
-        <div>
-          <div class="practice-title">Assunto sempre preenchido</div>
-          <div class="practice-desc">O professor receberá dezenas de e-mails. Um assunto claro facilita a organização de todos.</div>
-          <div class="practice-tip">Formato: "Mito – [Nomes] – 7º ano"</div>
-        </div>
-      </div>
-      <div class="practice-item">
-        <div class="practice-icon" style="background:var(--purple-50)">📝</div>
-        <div>
-          <div class="practice-title">E-mail tem estrutura formal</div>
-          <div class="practice-desc">Diferente do WhatsApp, o e-mail tem saudação, corpo e despedida. Isso conecta com Língua Portuguesa.</div>
-          <div class="practice-tip">Saudação → texto → "Atenciosamente, [nome]"</div>
-        </div>
-      </div>
-    </ul>
+  <div class="floating-cta" aria-label="Ações rápidas">
+    <a class="btn btn-primary" href="#inscricao">Inscrição</a>
+    <a class="btn btn-secondary" href="#submissao">Submissão</a>
   </div>
 
-  <!-- TAB 5: ROTEIRO -->
-  <div id="tab-roteiro" class="tab-panel">
-    <div class="section-label">Aula 1 — Teoria (aprox. 50 min)</div>
+  <script>
+    const registrationForm = document.getElementById('registration-form');
+    const submissionForm = document.getElementById('submission-form');
 
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--blue-50);color:var(--blue-800)">1. Abertura</span>
-        <span class="lesson-block-title">Contextualização</span>
-        <span class="duration-chip">~10 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--blue-400)"></div>
-          <div class="ls-text">Perguntar: <strong>quantos já têm e-mail?</strong> Para quê usam?</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--blue-400)"></div>
-          <div class="ls-text">Revelar: <strong>"o @ do Instagram tem 50 anos de história"</strong> — gancho da origem do e-mail.</div>
-        </li>
-      </ul>
-    </div>
+    function saveForm(form, storageKey, successId) {
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.createdAt = new Date().toISOString();
+      const previous = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      previous.push(data);
+      localStorage.setItem(storageKey, JSON.stringify(previous));
+      document.getElementById(successId).style.display = 'block';
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--teal-50);color:var(--teal-800)">2. Conceito</span>
-        <span class="lesson-block-title">O que é e como surgiu</span>
-        <span class="duration-chip">~15 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text"><strong>Definição:</strong> comunicação assíncrona, diferente do WhatsApp.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text"><strong>Analogia carta × e-mail:</strong> remetente, destinatário, assunto, corpo, anexo.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text"><strong>Linha do tempo:</strong> 1971 (Ray Tomlinson + @), Hotmail 1996, Gmail 2004.</div>
-        </li>
-      </ul>
-    </div>
+    registrationForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      saveForm(registrationForm, 'inscricoes-gt6-2026', 'registration-success');
+    });
 
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--purple-50);color:var(--purple-800)">3. Protocolo</span>
-        <span class="lesson-block-title">Como a comunicação acontece</span>
-        <span class="duration-chip">~15 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--purple-400)"></div>
-          <div class="ls-text"><strong>Analogia dos Correios:</strong> o e-mail percorre agências (servidores) antes de chegar.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--purple-400)"></div>
-          <div class="ls-text"><strong>Protocolos:</strong> SMTP (envio) e IMAP (recebimento) — regras que fazem computadores do mundo se entenderem.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--purple-400)"></div>
-          <div class="ls-text">Conexão com <strong>EF07CO06</strong>: protocolo = conjunto de regras para transmissão de dados.</div>
-        </li>
-      </ul>
-    </div>
+    submissionForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const resumo = submissionForm.elements.resumo.value.trim();
+      if (resumo.length < 500) {
+        alert('Para este protótipo, informe ao menos 500 caracteres no resumo. A norma final solicita entre 5.000 e 8.000 caracteres com espaços.');
+        return;
+      }
+      saveForm(submissionForm, 'submissoes-gt6-2026', 'submission-success');
+    });
 
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--coral-50);color:var(--coral-800)">4. Segurança</span>
-        <span class="lesson-block-title">Boas práticas antes da prática</span>
-        <span class="duration-chip">~10 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--coral-400)"></div>
-          <div class="ls-text"><strong>Senha forte:</strong> demonstrar no projetor como montar uma boa senha.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--coral-400)"></div>
-          <div class="ls-text"><strong>Endereço profissional:</strong> nome + sobrenome como padrão para esta conta.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--coral-400)"></div>
-          <div class="ls-text"><strong>Estrutura formal:</strong> mostrar exemplo projetado de e-mail bem formatado.</div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="section-label">Aula 2 — Prática guiada (aprox. 50 min)</div>
-
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--green-50);color:var(--green-800)">5. Criação</span>
-        <span class="lesson-block-title">Criar conta Gmail passo a passo</span>
-        <span class="duration-chip">~20 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--green-400)"></div>
-          <div class="ls-text">Abrir <strong>gmail.com</strong> → Criar conta → preencher formulário (nome real, senha forte).</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--green-400)"></div>
-          <div class="ls-text">Explorar interface: <strong>caixa de entrada, Enviados, Rascunhos, Spam</strong>.</div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--amber-50);color:var(--amber-800)">6. Entrega</span>
-        <span class="lesson-block-title">Enviar o trabalho do mito</span>
-        <span class="duration-chip">~20 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--amber-400)"></div>
-          <div class="ls-text">Redigir e-mail: <strong>Para:</strong> e-mail do professor, <strong>Assunto:</strong> "Mito – [Nomes] – 7º ano".</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--amber-400)"></div>
-          <div class="ls-text">Anexar o arquivo <strong>.docx ou .pdf</strong> do mito digitalizado.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--amber-400)"></div>
-          <div class="ls-text">Enviar e confirmar que aparece em <strong>Enviados</strong>.</div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="lesson-block">
-      <div class="lesson-block-header">
-        <span class="lesson-block-badge" style="background:var(--teal-50);color:var(--teal-800)">7. Fechamento</span>
-        <span class="lesson-block-title">Reflexão final</span>
-        <span class="duration-chip">~10 min</span>
-      </div>
-      <ul class="lesson-steps">
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text">Retomar: <strong>"qual protocolo usamos agora?"</strong> → SMTP, IMAP.</div>
-        </li>
-        <li class="lesson-step">
-          <div class="ls-dot" style="background:var(--teal-400)"></div>
-          <div class="ls-text">Antecipar: <strong>próxima aula</strong> usarão esse mesmo e-mail para acessar o Canva e criar os slides.</div>
-        </li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<script>
-const protos = {
-  smtp: '<strong>SMTP — Simple Mail Transfer Protocol</strong><br>O "carteiro" do e-mail. Ele leva a mensagem do seu servidor para o servidor do destinatário. É usado sempre que você clica em Enviar.',
-  imap: '<strong>IMAP — Internet Message Access Protocol</strong><br>Protocolo de recebimento. Permite que você leia o e-mail em vários dispositivos (celular e computador), pois as mensagens ficam no servidor e são sincronizadas.',
-  http: '<strong>HTTPS — HyperText Transfer Protocol Secure</strong><br>Protocolo que protege a comunicação com sites. O "S" significa criptografia — ninguém no meio do caminho consegue ler o que você envia ao Gmail.',
-  dns: '<strong>DNS — Domain Name System</strong><br>O "catálogo telefônico" da internet. Traduz "gmail.com" para o endereço numérico real do servidor do Google. Sem o DNS, você teria que memorizar números como 172.217.28.5.'
-};
-
-function showProto(key, btn) {
-  document.querySelectorAll('.proto-pill').forEach(p => p.style.borderColor = '');
-  btn.style.borderColor = 'var(--color-border-primary)';
-  document.getElementById('proto-detail').innerHTML = protos[key];
-}
-
-function switchTab(name, btn) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  btn.classList.add('active');
-}
-</script>
+    function copyPix() {
+      const text = document.getElementById('pix-code').textContent;
+      navigator.clipboard?.writeText(text).then(() => alert('Código PIX copiado.'));
+    }
+  </script>
+</body>
+</html>
